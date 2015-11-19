@@ -6,27 +6,19 @@
 
 Summary: The libvirt virtualization API python2 binding
 Name: libvirt-python
-Version: 1.2.8
-Release: 7%{?dist}.1%{?extra_release}
+Version: 1.2.17
+Release: 2%{?dist}%{?extra_release}
 Source0: http://libvirt.org/sources/python/%{name}-%{version}.tar.gz
 
-Patch1: libvirt-python-libvirt-override-fix-some-build-warnings.patch
-Patch2: libvirt-python-override-Fix-two-uninitialized-variables-in-convertDomainStatsRecord.patch
-Patch3: libvirt-python-generator-Free-strings-after-libvirt_charPtrWrap.patch
-Patch4: libvirt-python-Fix-parsing-of-flags-argument-for-bulk-stats-functions.patch
-Patch5: libvirt-python-flags-cannot-get-right-value-for-blockCopy-function.patch
-Patch6: libvirt-python-virDomainBlockCopy-initialize-flags-to-0.patch
-Patch7: libvirt-python-implement-new-tunable-event.patch
-Patch8: libvirt-python-RHEL-change-version-checking-from-1.2.9-to-1.2.8-for-tunable-event.patch
-Patch9: libvirt-python-Check-return-value-of-libvirt_uintUnwrap.patch
-Patch10: libvirt-python-event-Add-bindings-for-agent-lifecycle-event.patch
-Patch11: libvirt-python-RHEL-only-downgrade-version-check-for-agent-lifecycle-event.patch
+Patch1: libvirt-python-examples-Introduce-nodestats-example.patch
+Patch2: libvirt-python-iothread-Fix-crash-if-virDomainGetIOThreadInfo-returns-error.patch
+Patch3: libvirt-python-Check-return-value-of-PyList_Append.patch
 
 Url: http://libvirt.org
 License: LGPLv2+
 Group: Development/Libraries
 BuildRequires: git
-BuildRequires: libvirt-devel >= 1.2.8-16.el7_1.1
+BuildRequires: libvirt-devel >= 1.2.17-3%{?dist}
 BuildRequires: python-devel
 BuildRequires: python-nose
 BuildRequires: python-lxml
@@ -140,8 +132,33 @@ rm -f %{buildroot}%{_libdir}/python*/site-packages/*egg-info
 %endif
 
 %changelog
-* Wed Feb 25 2015 Jiri Denemark <jdenemar@redhat.com> - 1.2.8-7.el7_1.1
-- Rebuild libvirt python bindings for COPY_DEV flag (rhbz#1196067)
+* Tue Aug  4 2015 Jiri Denemark <jdenemar@redhat.com> - 1.2.17-2
+- examples: Introduce nodestats example (rhbz#1051494)
+- iothread: Fix crash if virDomainGetIOThreadInfo returns error (rhbz#1248295)
+- Check return value of PyList_Append (rhbz#1249511)
+
+* Thu Jul  2 2015 Jiri Denemark <jdenemar@redhat.com> - 1.2.17-1
+- Rebased to libvirt-python-1.2.17 (rhbz#1194594)
+- The rebase also fixes the following bugs:
+    rhbz#1194594, rhbz#1222795
+
+* Thu Jun  4 2015 Jiri Denemark <jdenemar@redhat.com> - 1.2.16-1
+- Rebased to libvirt-python-1.2.16 (rhbz#1194594)
+
+* Mon May  4 2015 Jiri Denemark <jdenemar@redhat.com> - 1.2.15-1
+- Rebased to libvirt-python-1.2.15 (rhbz#1194594)
+- The rebase also fixes the following bugs:
+    rhbz#1212168
+
+* Thu Apr  2 2015 Jiri Denemark <jdenemar@redhat.com> - 1.2.14-1
+- Rebased to libvirt-python-1.2.14 (rhbz#1194594)
+- The rebase also fixes the following bugs:
+    rhbz#1198518
+
+* Thu Mar 26 2015 Jiri Denemark <jdenemar@redhat.com> - 1.2.13-1
+- Rebased to libvirt-python-1.2.13 (rhbz#1194594)
+- The rebase also fixes the following bugs:
+    rhbz#1154918, rhbz#1175795, rhbz#1195848
 
 * Wed Dec 17 2014 Jiri Denemark <jdenemar@redhat.com> - 1.2.8-7
 - Rebuild libvirt-python to pick up the new flag for fetching backing chain statistics (rhbz#1175276)
