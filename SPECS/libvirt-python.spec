@@ -6,19 +6,17 @@
 
 Summary: The libvirt virtualization API python2 binding
 Name: libvirt-python
-Version: 1.2.17
+Version: 2.0.0
 Release: 2%{?dist}%{?extra_release}
 Source0: http://libvirt.org/sources/python/%{name}-%{version}.tar.gz
 
-Patch1: libvirt-python-examples-Introduce-nodestats-example.patch
-Patch2: libvirt-python-iothread-Fix-crash-if-virDomainGetIOThreadInfo-returns-error.patch
-Patch3: libvirt-python-Check-return-value-of-PyList_Append.patch
+Patch1: libvirt-python-Fix-crash-in-storage-pool-refresh-callback.patch
 
 Url: http://libvirt.org
 License: LGPLv2+
 Group: Development/Libraries
 BuildRequires: git
-BuildRequires: libvirt-devel >= 1.2.17-3%{?dist}
+BuildRequires: libvirt-devel >= 2.0.0-3%{?dist}
 BuildRequires: python-devel
 BuildRequires: python-nose
 BuildRequires: python-lxml
@@ -54,6 +52,11 @@ of recent versions of Linux (and other OSes).
 
 %prep
 %setup -q
+
+# Unset execute bit for example scripts; it can introduce spurious
+# RPM dependencies, like /usr/bin/python which can pull in python2
+# for the -python3 package
+find examples -type f -exec chmod 0644 \{\} \;
 
 # Patches have to be stored in a temporary file because RPM has
 # a limit on the length of the result of any macro expansion;
@@ -132,6 +135,30 @@ rm -f %{buildroot}%{_libdir}/python*/site-packages/*egg-info
 %endif
 
 %changelog
+* Mon Aug  1 2016 Jiri Denemark <jdenemar@redhat.com> - 2.0.0-2
+- Fix crash in storage pool refresh callback (rhbz#1354271)
+
+* Fri Jul  1 2016 Jiri Denemark <jdenemar@redhat.com> - 2.0.0-1
+- Rebased to libvirt-python-2.0.0 (rhbz#1286680)
+
+* Wed Jun  8 2016 Jiri Denemark <jdenemar@redhat.com> - 1.3.5-1
+- Rebased to libvirt-python-1.3.5 (rhbz#1286680)
+
+* Tue May  3 2016 Jiri Denemark <jdenemar@redhat.com> - 1.3.4-1
+- Rebased to libvirt-python-1.3.4 (rhbz#1286680)
+- The rebase also fixes the following bugs:
+    rhbz#1286680, rhbz#1326839
+
+* Wed Apr  6 2016 Jiri Denemark <jdenemar@redhat.com> - 1.3.3-1
+- Rebased to libvirt-python-1.3.3 (rhbz#1286680)
+- The rebase also fixes the following bugs:
+    rhbz#
+
+* Wed Mar  2 2016 Jiri Denemark <jdenemar@redhat.com> - 1.3.2-1
+- Rebased to libvirt-python-1.3.2 (rhbz#1286680)
+- The rebase also fixes the following bugs:
+    rhbz#1311058
+
 * Tue Aug  4 2015 Jiri Denemark <jdenemar@redhat.com> - 1.2.17-2
 - examples: Introduce nodestats example (rhbz#1051494)
 - iothread: Fix crash if virDomainGetIOThreadInfo returns error (rhbz#1248295)
