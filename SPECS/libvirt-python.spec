@@ -172,10 +172,10 @@ CFLAGS="$RPM_OPT_FLAGS" %{__python3} setup.py build
 %endif
 
 %changelog
-* Sun Jun 30 2019 Danilo de Paula <ddepaula@redhat.com> - 4.5.0-2
+* Fri Jun 28 2019 Danilo de Paula <ddepaula@redhat.com> - 4.5.0-2
 - Rebuild all virt packages to fix RHEL's upgrade path
-- Resolves: rhbz#1696354
-  (Ensure modular RPM upgrade path [ZStream Clone] [rhel-8.0.0.z])
+- Resolves: rhbz#1695587
+  (Ensure modular RPM upgrade path)
 
 * Tue Jul  3 2018 Jiri Denemark <jdenemar@redhat.com> - 4.5.0-1
 - Rebased to libvirt-python-4.5.0
