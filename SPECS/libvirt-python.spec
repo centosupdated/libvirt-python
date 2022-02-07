@@ -14,13 +14,13 @@
 
 Summary: The libvirt virtualization API python3 binding
 Name: libvirt-python
-Version: 7.10.0
+Version: 8.0.0
 Release: 1%{?dist}%{?extra_release}
 Source0: https://libvirt.org/sources/python/%{name}-%{version}.tar.gz
 Url: https://libvirt.org
 License: LGPLv2+
 BuildRequires: git
-BuildRequires: libvirt-devel >= 7.10.0-1
+BuildRequires: libvirt-devel >= 8.0.0-1
 BuildRequires: python3-devel
 BuildRequires: python3-pytest
 BuildRequires: python3-lxml
@@ -91,6 +91,9 @@ exit 1
 %{python3_sitearch}/*egg-info
 
 %changelog
+* Fri Jan 14 2022 Jiri Denemark <jdenemar@redhat.com> - 8.0.0-1
+- Rebased to libvirt-python-8.0.0 (rhbz#2012806)
+
 * Fri Dec  3 2021 Jiri Denemark <jdenemar@redhat.com> - 7.10.0-1
 - Rebased to libvirt-python-7.10.0 (rhbz#2012806)
 
