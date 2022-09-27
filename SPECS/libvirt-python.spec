@@ -14,13 +14,15 @@
 
 Summary: The libvirt virtualization API python3 binding
 Name: libvirt-python
-Version: 8.0.0
-Release: 1%{?dist}%{?extra_release}
+Version: 8.5.0
+Release: 2%{?dist}%{?extra_release}
 Source0: https://libvirt.org/sources/python/%{name}-%{version}.tar.gz
+Patch1: libvirt-python-Add-VIR_DOMAIN_IOTHREAD_THREAD_POOL_-MIN-MAX-macros.patch
+
 Url: https://libvirt.org
 License: LGPLv2+
 BuildRequires: git
-BuildRequires: libvirt-devel >= 8.0.0-1
+BuildRequires: libvirt-devel >= 8.5.0-5
 BuildRequires: python3-devel
 BuildRequires: python3-pytest
 BuildRequires: python3-lxml
@@ -91,6 +93,23 @@ exit 1
 %{python3_sitearch}/*egg-info
 
 %changelog
+* Thu Aug 18 2022 Jiri Denemark <jdenemar@redhat.com> - 8.5.0-2
+- Add VIR_DOMAIN_IOTHREAD_THREAD_POOL_{MIN,MAX} macros (rhbz#2117475)
+
+* Wed Jul 13 2022 Jiri Denemark <jdenemar@redhat.com> - 8.5.0-1
+- Rebased to libvirt-python-8.5.0 (rhbz#2060316)
+- The rebase also fixes the following bugs:
+    rhbz#2092752
+
+* Thu Jun  9 2022 Jiri Denemark <jdenemar@redhat.com> - 8.4.0-1
+- Rebased to libvirt-python-8.4.0 (rhbz#2060316)
+
+* Thu May 19 2022 Jiri Denemark <jdenemar@redhat.com> - 8.3.0-1
+- Rebased to libvirt-python-8.3.0 (rhbz#2060316)
+
+* Fri Apr 15 2022 Jiri Denemark <jdenemar@redhat.com> - 8.2.0-1
+- Rebased to libvirt-python-8.2.0 (rhbz#2060316)
+
 * Mon Jan 17 2022 Jiri Denemark <jdenemar@redhat.com> - 8.0.0-1
 - Rebased to libvirt-python-8.0.0 (rhbz#2001522)
 
